@@ -10,6 +10,10 @@ const dshHome =
 // Probe each candidate and use the first that actually resolves the package —
 // see CONTRIBUTING.md ("跨盘符 ESM bare import 陷阱").
 const moduleRootCandidates = [
+  // 桌面版优先匹配当前宿主，避免依赖已清理的 npx 缓存链接。
+  ...(process.versions.electron && process.resourcesPath
+    ? [join(process.resourcesPath, "app.asar", "dsh", "node_modules")]
+    : []),
   join(dshHome, "profiles", "node_modules"),
   join(dshHome, "node_modules"),
   join(dshHome, "profiles", "web", "node_modules"),
