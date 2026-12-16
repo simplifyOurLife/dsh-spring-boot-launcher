@@ -5,7 +5,7 @@ const root = new URL('../', import.meta.url);
 const pkg = JSON.parse(await readFile(new URL('package.json', root), 'utf8'));
 
 assert.equal(pkg.name, 'dsh-spring-boot-launcher');
-assert.equal(pkg.version, '0.1.3');
+assert.equal(pkg.version, '0.1.4');
 assert.notEqual(pkg.private, true);
 assert.equal(pkg.main, './src/index.js');
 assert.equal(pkg.exports['.'], './src/index.js');
@@ -28,7 +28,7 @@ assert.deepEqual(pkg.dsh.client, {
     '@deepseek-ai/dsh-client-ui-workspace',
   ],
 });
-assert.equal(pkg.dependencies.ws, '8.21.3');
+assert.equal(pkg.dependencies.ws, '8.23.2');
 assert.equal(pkg.devDependencies?.ws, undefined);
 
 const uiPkg = JSON.parse(await readFile(

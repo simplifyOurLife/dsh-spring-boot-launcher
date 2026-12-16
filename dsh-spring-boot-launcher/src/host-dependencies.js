@@ -34,7 +34,5 @@ function resolveFromCandidates(pkgName) {
 }
 const dshTools = resolveFromCandidates("@deepseek-ai/dsh-tools");
 export const { defineTool } = await import(pathToFileURL(dshTools.entryPath).href);
-// ws (WebSocket) lives beside dsh-tools — but not necessarily in the same
-// root, so resolve it through its own candidate probe.
-const { req: requireWs } = resolveFromCandidates("ws");
-export const { WebSocketServer } = requireWs("ws");
+// 使用插件声明的依赖，避免宿主内置版本覆盖安全更新。
+export { WebSocketServer } from 'ws';

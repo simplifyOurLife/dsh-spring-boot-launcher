@@ -1,6 +1,6 @@
 {
   "name": "dsh-spring-boot-launcher",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "在 DSH 中发现、启动和管理 Maven Spring Boot 服务，支持 Profile 选择、服务启停和实时日志。",
   "license": "Apache-2.0",
   "type": "module",
@@ -19,7 +19,7 @@
     "test": "node tests/run-all.mjs && node dsh-spring-boot-launcher/tests/run-all.mjs && node dsh-spring-boot-launcher-ui/tests/run-all.mjs"
   },
   "dependencies": {
-    "ws": "8.21.3"
+    "ws": "8.23.2"
   },
   "dsh": {
     "bundle": {
