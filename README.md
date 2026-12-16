@@ -15,7 +15,7 @@
 
 DSH Spring Boot Launcher 是面向 Maven Spring Boot 项目的专用启动器。它提供 Agent 工具和 Web 管理面板，用同一套进程管理逻辑完成项目检查、Profile 选择、启停、状态查询和日志查看。
 
-> 当前版本为 `0.1.4` / Alpha，支持从 GitHub 安装，尚未发布 npm 公共包，也不承诺稳定 API。真实项目启停和日志能力已在 Windows 11、PowerShell 7 环境验证；官方 DSH 桌面版的连接适配已加入，仍需真实工程端到端验收。
+> 当前版本为 `0.1.5` / Alpha，推荐从 [npm](https://www.npmjs.com/package/dsh-spring-boot-launcher) 安装，暂不承诺稳定 API。真实项目启停和日志能力已在 Windows 11、PowerShell 7 环境验证；官方 DSH 桌面版的连接适配已加入，仍需真实工程端到端验收。
 
 ![Spring Boot Services 服务面板](docs/images/spring-boot-services-panel.png)
 
@@ -52,10 +52,12 @@ DSH Spring Boot Launcher 是面向 Maven Spring Boot 项目的专用启动器。
 
 ## 快速开始
 
-在已安装 DSH CLI 的环境中执行：
+桌面版请在插件市场按 npm 包名 **dsh-spring-boot-launcher** 安装。已有用户可在原安装来源更新。备用安装来源为 **github:simplifyOurLife/dsh-spring-boot-launcher**。
+
+Web 版使用 DSH CLI 安装：
 
 ```powershell
-dsh plugin --profile web add github:simplifyOurLife/dsh-spring-boot-launcher
+dsh plugin --profile web add dsh-spring-boot-launcher
 ```
 
 完整重启 DSH，再刷新已登录的本机页面。已有 Agent 会话可能保留旧工具列表；如未看到 `spring_boot_*` 工具，请新建会话。
@@ -128,7 +130,7 @@ npm test
 - 端口占用只能说明存在监听进程，不能证明它属于当前项目。
 - 跨 DSH 会话的进程恢复、复杂 Maven 属性继承和更多配置格式仍需完善。
 - Gradle 与 Linux/macOS 尚未进入当前支持范围。
-- 现阶段通过 GitHub 源码安装根 bundle，尚未发布 npm 公共包。
+- 通过 GitHub 安装的插件仍按提交更新，发布 npm 包不会自动切换已有安装来源。
 
 ## 参与贡献
 

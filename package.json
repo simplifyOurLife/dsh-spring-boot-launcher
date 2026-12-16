@@ -1,8 +1,15 @@
 {
   "name": "dsh-spring-boot-launcher",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "在 DSH 中发现、启动和管理 Maven Spring Boot 服务，支持 Profile 选择、服务启停和实时日志。",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/simplifyOurLife/dsh-spring-boot-launcher.git"
+  },
+  "homepage": "https://simplifyourlife.github.io/dsh-spring-boot-launcher/",
+  "bugs": { "url": "https://github.com/simplifyOurLife/dsh-spring-boot-launcher/issues" },
+  "keywords": ["dsh-plugin", "deepseek-harness", "spring-boot", "maven"],
   "type": "module",
   "main": "./src/index.js",
   "exports": {

@@ -8,7 +8,7 @@ assert.ok(existsSync(new URL('index.html', root)), 'Pages 的 /docs 发布目录
 const html = readFileSync(new URL('index.html', root), 'utf8');
 assert.match(html, /lang="zh-CN"/);
 assert.match(html, /SpringBoot/);
-assert.match(html, /dsh plugin --profile web add github:simplifyOurLife\/dsh-spring-boot-launcher/);
+assert.match(html, /dsh plugin --profile web add dsh-spring-boot-launcher/);
 assert.match(html, /尚未验证/);
 assert.ok(existsSync(new URL('.nojekyll', root)), '纯静态页面无需 Jekyll 处理');
 for (const [, path] of html.matchAll(/(?:src|href)="([^"#]+)"/g)) {
@@ -23,7 +23,7 @@ const script = readFileSync(new URL('site.js', root), 'utf8');
 async function clickCopy(clipboard) {
   let onClick;
   const button = { disabled: false, textContent: '复制命令', addEventListener: (_name, handler) => { onClick = handler; } };
-  const code = { textContent: 'dsh plugin --profile web add github:simplifyOurLife/dsh-spring-boot-launcher', focus() {} };
+  const code = { textContent: 'dsh plugin --profile web add dsh-spring-boot-launcher', focus() {} };
   const status = { textContent: '' };
   vm.runInNewContext(script, { document: { getElementById: id => ({ 'copy-command': button, 'install-command': code, 'copy-status': status })[id] }, navigator: { clipboard } });
   assert.equal(typeof onClick, 'function');

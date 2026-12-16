@@ -46,3 +46,28 @@ dispose(); dispose();
 assert.equal(disposed, 2, '重复清理不得重复注销路由');
 assert.throws(() => mountControlTransport({ webServer: { ...webServer, host: '0.0.0.0' }, connection }), /回环/);
 console.log('原生认证控制通道测试通过');
+
+// DSH 0.3 在路由处理器参数中提供认证身份，HTTP 与升级请求均不得缺省放行。
+const modernDispose = mountControlTransport({
+  webServer, connection: { admit() { throw new Error('认证由 WebServer 执行'); } },
+  handleRequest() { handled++; },
+  wss: { handleUpgrade() { upgraded++; } },
+});
+const owner = { principal: { kind: 'owner' }, signal: new AbortController().signal };
+assert.equal(httpRoute.auth, 'required');
+assert.equal(upgradeRoute.auth, 'required');
+for (const [peer, status] of [[undefined, 401], [{ ...owner, principal: { kind: 'guest' } }, 403],
+  [{ ...owner, signal: AbortSignal.abort() }, 401]]) {
+  const denied = response();
+  httpRoute.handler(req(), denied, peer);
+  assert.equal(denied.status, status);
+  let reply;
+  upgradeRoute.handler(req(), { end(text) { reply = text; } }, Buffer.alloc(0), peer);
+  assert.ok(reply.startsWith('HTTP/1.1 ' + status + ' '));
+}
+httpRoute.handler(req(), response(), owner);
+upgradeRoute.handler(req(), {}, Buffer.alloc(0), owner);
+assert.equal(handled, 2);
+assert.equal(upgraded, 2);
+modernDispose();
+console.log('DSH 0.3 身份与权限校验通过');
